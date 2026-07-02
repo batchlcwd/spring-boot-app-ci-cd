@@ -49,14 +49,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             docker pull ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-
             docker stop spring-boot-app || true
             docker rm spring-boot-app || true
-
-            docker run -d \
-              --name spring-boot-app \
-              --restart unless-stopped \
-              -p 8080:8080 \
-              ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-
+            docker run -d --name spring-boot-app --restart unless-stopped  -p 8080:8080  ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
             docker image prune -f
