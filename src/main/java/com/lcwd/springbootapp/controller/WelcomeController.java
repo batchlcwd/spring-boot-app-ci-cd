@@ -11,7 +11,7 @@ public class WelcomeController {
 
     @GetMapping
     public ResponseEntity<String> welcomeTest(){
-        return ResponseEntity.ok("Welcome to api server!");
+        return ResponseEntity.ok("Welcome to api server!...");
     }
 
 }
